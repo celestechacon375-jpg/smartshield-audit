@@ -6,11 +6,43 @@
 
 **Audita. Corrige. Verifica. Antes de producción.**
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-24%2F24-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-24%2F24-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
 > Security review and pre-release remediation for AI coding agents. A local, dependency-free policy gate prevents incomplete reports or unresolved high/critical findings from being treated as ready for release.
 
 SmartShield Audit es una Agent Skill de seguridad defensiva para Claude Code, Codex y otros agentes capaces de leer `SKILL.md` y ejecutar Python. Organiza auditorías, guía correcciones verificables y evalúa informes antes de que un responsable autorice el despliegue. Está inspirada en [OWASP ASVS](https://owasp.org/projects/asvs/), no certificada por OWASP.
+
+## Novedades v0.3 — Claude + TokenProxy
+
+Claude dirige la revisión, tres perfiles especializados revisan código en paralelo limitado y un cuarto verifica de forma separada. El motor Node.js distribuye controles, limita el plan de llamadas, deduplica IDs y marca cobertura incompleta. Los perfiles son subagentes nativos instalables de Claude Code; el motor no lanza procesos por sí solo. TokenProxy de [POSO](https://github.com/juanmanuel767/poso/tree/main/tokenproxy) es opcional para compactar contexto y delegar correcciones acotadas a OpenCode, siempre en un entorno separado autorizado.
+
+```mermaid
+flowchart TD
+    C[Claude supervisor] --> P[Plan determinista]
+    P --> A[Accesos]
+    P --> D[Datos]
+    P --> I[Plataforma]
+    A --> C
+    D --> C
+    I --> C
+    C --> T[TokenProxy / OpenCode opcional]
+    T --> C
+    C --> V[Verificador independiente]
+    V --> G[Evidence Gate y revisión humana]
+```
+
+Instalación adicional desde la raíz de este repositorio (revisa primero los archivos, no sobrescribas perfiles personalizados):
+
+```bash
+mkdir -p ~/.claude/agents
+cp -n agents/smartshield-*.md ~/.claude/agents/
+node scripts/orchestrator.mjs plan
+node --test tests/test_orchestrator.mjs
+```
+
+Después de instalar/actualizar la Skill, pide a Claude: «Usa smartshield-audit con el protocolo multiagente. Ejecuta los subagentes de solo lectura del plan; usa TokenProxy si está disponible y autorizado; verifica evidencias actuales y no despliegues». Si Claude no encuentra los perfiles, reinicia la sesión.
+
+**16/16 comprobaciones deterministas ejecutadas** sobre las funciones del planificador; [evidencia](docs/test-results-v0.3.md). Los 24 tests Python de v0.2 permanecen sin cambios. Las ejecuciones reales de Claude/OpenCode y el ahorro de tokens todavía no han sido medidos. Node 22+ es necesario para el planificador; no requiere paquetes npm. Consulta [flujo multiagente](references/multi-agent.md) e [integración TokenProxy](references/tokenproxy.md).
 
 ## Novedades v0.2 — Evidence Gate
 
