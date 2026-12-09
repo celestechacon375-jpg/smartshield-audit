@@ -6,11 +6,34 @@
 
 **Audita. Corrige. Verifica. Antes de producción.**
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-24%2F24-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.3.1-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-24%2F24-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
 > Security review and pre-release remediation for AI coding agents. A local, dependency-free policy gate prevents incomplete reports or unresolved high/critical findings from being treated as ready for release.
 
 SmartShield Audit es una Agent Skill de seguridad defensiva para Claude Code, Codex y otros agentes capaces de leer `SKILL.md` y ejecutar Python. Organiza auditorías, guía correcciones verificables y evalúa informes antes de que un responsable autorice el despliegue. Está inspirada en [OWASP ASVS](https://owasp.org/projects/asvs/), no certificada por OWASP.
+
+## Novedades v0.3.1 — Detección e instalación asistida de POSO
+
+Al invocar SmartShield por primera vez, Claude comprueba si TokenProxy ya está disponible. Si existe y funciona, lo reutiliza; si falta, propone descargar [POSO](https://github.com/juanmanuel767/poso), compilar únicamente TokenProxy desde una revisión fijada y registrar el MCP tras tu autorización. Si está desconectado, diagnostica antes de reinstalar. Si no autorizas la instalación o falla, conserva el modo nativo.
+
+```mermaid
+flowchart TD
+    S[Invocar SmartShield] --> T{TokenProxy disponible}
+    T -->|Sí| R[Reutilizar]
+    T -->|No| D[Diagnosticar]
+    D --> M{Falta realmente}
+    M -->|No| F[Reparación autorizada o modo nativo]
+    M -->|Sí| A{Autorizar instalación}
+    A -->|Sí| P[POSO: revisión fijada y build]
+    P --> V[Registrar MCP y verificar]
+    A -->|No| N[Modo nativo]
+    V -->|Conectado| R
+    V -->|Fallo| N
+```
+
+Tras instalar los archivos de la Skill, escribe `/smartshield-audit` en Claude Code; también puedes pedir «Configura SmartShield y TokenProxy, solo instalación». No necesitas descargar POSO manualmente si Claude dispone de terminal y autorizas la operación. Node.js 22.5+ y npm son requisitos de TokenProxy. No instala los hooks globales de POSO ni OpenCode automáticamente; esas acciones requieren aprobación separada.
+
+[Protocolo de instalación y escenarios de aceptación](references/setup-tokenproxy.md). Esta actualización añade instrucciones de arranque, no un instalador que se ejecute al copiar archivos. La instalación real en Claude Code sigue pendiente de validación.
 
 ## Novedades v0.3 — Claude + TokenProxy
 
