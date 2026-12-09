@@ -3,40 +3,54 @@
   "coverage": {
     "auth": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "authorization": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "input": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "secrets": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "dependencies": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "configuration": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "privacy": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "business_logic": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     },
     "regression": {
       "status": "not_run",
-      "evidence": "Replace with redacted evidence or reason"
+      "evidence": "Replace with redacted evidence or reason",
+      "revision": ""
     }
   },
-  "findings": []
+  "findings": [],
+  "review": {
+    "revision": "",
+    "max_rounds": 5,
+    "rounds": []
+  }
 }

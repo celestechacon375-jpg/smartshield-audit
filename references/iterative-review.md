@@ -19,7 +19,7 @@ For each round, select relevant controls and files instead of loading the entire
 - Convergence requires two consecutive substantive review/verification rounds with no new confirmed findings, no unresolved high/critical findings or unresolved suspicions, required coverage evidenced, relevant regression checks passing and policy gate exit 0. Report and seek owner review of residual risks.
 - If a new finding appears, reset the no-new-findings count; prioritize confirmed risks and repeat verification within budget. Repeating an identical scan against unchanged inputs alone is not a substantive round.
 - If budget runs out, progress stalls, approval is missing, evidence is unavailable or a required check fails, stop and report INCOMPLETE or BLOCK as appropriate. Never declare production readiness solely because time ran out.
-- The agent follows this protocol; the current Python gate does not independently count rounds, execute scanners or prove that evidence is truthful.
+- The v0.2 review gate checks round metadata, distinct reviewer identifiers, current revision and base policy. It does not execute scans, prove independence or verify evidence truth. Treat these as human-review requirements. See `evidence-gate.md`.
 
 ## Report format
 

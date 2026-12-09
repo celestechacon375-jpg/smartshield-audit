@@ -24,3 +24,10 @@ jobs:
           code=$?
           set -e
           test "$code" -eq 2
+      - name: Ensure iterative gate rejects incomplete report
+        run: |
+          set +e
+          python scripts/review_gate.py references/report-template.json --revision aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          code=$?
+          set -e
+          test "$code" -eq 2

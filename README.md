@@ -6,11 +6,19 @@
 
 **Audita. Corrige. Verifica. Antes de producción.**
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-12%2F12-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
+![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Python](https://img.shields.io/badge/python-3.9%2B-3776AB) ![Local unit tests](https://img.shields.io/badge/local_unit_tests-24%2F24-brightgreen) ![CLI scenarios](https://img.shields.io/badge/CLI_scenarios-3%2F3-brightgreen) ![Status](https://img.shields.io/badge/status-experimental-orange)
 
 > Security review and pre-release remediation for AI coding agents. A local, dependency-free policy gate prevents incomplete reports or unresolved high/critical findings from being treated as ready for release.
 
 SmartShield Audit es una Agent Skill de seguridad defensiva para Claude Code, Codex y otros agentes capaces de leer `SKILL.md` y ejecutar Python. Organiza auditorías, guía correcciones verificables y evalúa informes antes de que un responsable autorice el despliegue. Está inspirada en [OWASP ASVS](https://owasp.org/projects/asvs/), no certificada por OWASP.
+
+## Novedades v0.2 — Evidence Gate
+
+El nuevo filtro `scripts/review_gate.py` conserva la política original y añade validaciones obligatorias para revisiones de preproducción: identidad de la revisión de código, cobertura vigente, presupuesto de rondas, dos revisiones finales con identificadores y métodos distintos, regresión aprobada y verificación separada de correcciones. Los informes sin esos metadatos devuelven `INCOMPLETE`. Un riesgo grave pendiente sigue devolviendo `BLOCK`.
+
+**Evidencia local:** 24/24 pruebas unitarias aprobadas (12 originales + 12 nuevas). La plantilla vacía también devuelve código 2 con el nuevo filtro. [Resultados v0.2](docs/test-results-v0.2.md). El filtro valida declaraciones estructuradas, no la autenticidad de las evidencias, la independencia real de los revisores ni la seguridad del software.
+
+La auditoría incremental es un procedimiento de reutilización prudente de evidencias, no un analizador de cambios automático. Todavía no hay ejecución multiagente autónoma ni ahorro de tokens medido.
 
 ## Índice
 
@@ -62,7 +70,7 @@ Modo de revisión defensiva inspirado en la mentalidad de un auditor experimenta
 
 El agente sigue rondas de inventario, revisión, corrección y verificación independiente. Por defecto realiza hasta cinco rondas; para cerrar por convergencia requiere dos rondas sustantivas consecutivas sin nuevos hallazgos confirmados, cobertura acreditada, pruebas relevantes aprobadas y ningún riesgo alto/crítico ni sospecha pendiente. Si agota el presupuesto, declara la revisión incompleta o bloqueada según corresponda. Solo actúa sobre proyectos autorizados y pruebas aisladas aprobadas.
 
-Consulta el [protocolo de revisión iterativa](references/iterative-review.md). Es una mejora de las instrucciones de la Skill, no un escáner autónomo ni una modificación del motor Python. La eficacia del protocolo en sesiones reales de agentes está pendiente de medición.
+Consulta el [protocolo de revisión iterativa](references/iterative-review.md). Es una mejora de las instrucciones de la Skill, no un escáner autónomo ni una modificación del motor Python. La eficacia del protocolo en sesiones reales de agentes está pendiente de medición. Desde v0.2, el nuevo filtro comprueba los metadatos de las rondas.
 
 ## Cobertura
 
@@ -104,6 +112,15 @@ En el agente, desde el proyecto autorizado:
 
 ## Filtro de producción
 
+**Para preproducción usa el filtro v0.2:** prepara el informe con `references/report-template.json`, registra las rondas y revisiones según [el esquema](references/evidence-gate.md), y suministra el identificador de la revisión desde una fuente confiable, no desde el informe.
+
+```bash
+python3 scripts/review_gate.py /ruta/privada/report.json --revision <commit-o-snapshot>
+```
+
+El filtro original se conserva para comprobaciones de estructura y compatibilidad; no debe usarse por sí solo para aprobar una revisión iterativa.
+
+
 Copia `references/report-template.json` a una ubicación privada y rellénala con evidencias reales. Cada área requiere `verified` o `not_applicable` y evidencia/justificación no vacía. Cada hallazgo requiere `id`, `severity`, `status` y `evidence`. `verified_fixed` y `false_positive` requieren `verification`; `accepted_risk` requiere `approved_by` y `reason`. Los riesgos altos/críticos aceptados continúan bloqueados. Las sospechas pendientes no pasan; los hallazgos abiertos medios o inferiores deben comunicarse al responsable, aunque no bloqueen por defecto.
 
 ```bash
@@ -117,6 +134,8 @@ python3 scripts/gate.py /ruta/privada/report.json
 | 2 | `INCOMPLETE` | Completar cobertura y evidencia o corregir el informe. |
 
 ## Pruebas y evidencias
+
+Los resultados siguientes corresponden a v0.1. Para v0.2 se añadieron 12 pruebas de metadatos y convergencia, sin modificar las 12 originales; [ver evidencia](docs/test-results-v0.2.md).
 
 [![CI](https://github.com/celestechacon375-jpg/smartshield-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/celestechacon375-jpg/smartshield-audit/actions/workflows/tests.yml)
 
@@ -177,10 +196,13 @@ smartshield-audit/
 ├── references/
 │   ├── audit.md
 │   ├── iterative-review.md
+│   ├── evidence-gate.md
 │   ├── tools.md
 │   └── report-template.json
 ├── scripts/gate.py
+├── scripts/review_gate.py
 ├── tests/test_gate.py
+├── tests/test_review_gate.py
 ├── docs/
 │   ├── test-results.txt
 │   └── gate-demo.txt
@@ -198,3 +220,7 @@ smartshield-audit/
 Próximos experimentos: importar hallazgos de escáneres, verificar reparaciones en aplicaciones de prueba y comparar cobertura y consumo de agentes con/sin la Skill.
 
 Referencias: [Agent Skills](https://agentskills.io/specification), [OWASP ASVS](https://owasp.org/projects/asvs/), [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/).
+
+## Referencia de investigación v0.2
+
+Diseño independiente informado por [la publicación de Cloudflare del 9 de diciembre de 2026](https://blog.cloudflare.com/new-security-audit-skill/) sobre control de cobertura, verificación independiente y auditoría incremental. No se incorpora su código ni se afirma equivalencia de cobertura.
