@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.webp" alt="SmartShield Audit — emblem of defensive cybersecurity" width="256" height="256" />
+</p>
+
 # SmartShield Audit
 
 **Audita. Corrige. Verifica. Antes de producción.**
