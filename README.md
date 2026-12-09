@@ -12,6 +12,7 @@ SmartShield Audit es una Agent Skill de seguridad defensiva para Claude Code, Co
 
 - [Ventajas](#ventajas)
 - [Cómo funciona](#cómo-funciona)
+- [Auditoría adversarial iterativa](#auditoría-adversarial-iterativa)
 - [Cobertura](#cobertura)
 - [Instalación](#instalación)
 - [Filtro de producción](#filtro-de-producción)
@@ -50,6 +51,14 @@ flowchart TD
 ```
 
 El agente realiza la auditoría y las correcciones en un entorno autorizado. `gate.py` valida la estructura y la política del informe; no escanea el código por sí solo.
+
+## Auditoría adversarial iterativa
+
+Modo de revisión defensiva inspirado en la mentalidad de un auditor experimentado: cuestiona supuestos, revisa límites de confianza, comprueba la lógica de negocio y no confunde un escaneo limpio con seguridad.
+
+El agente sigue rondas de inventario, revisión, corrección y verificación independiente. Por defecto realiza hasta cinco rondas; para cerrar por convergencia requiere dos rondas sustantivas consecutivas sin nuevos hallazgos confirmados, cobertura acreditada, pruebas relevantes aprobadas y ningún riesgo alto/crítico ni sospecha pendiente. Si agota el presupuesto, declara la revisión incompleta o bloqueada según corresponda. Solo actúa sobre proyectos autorizados y pruebas aisladas aprobadas.
+
+Consulta el [protocolo de revisión iterativa](references/iterative-review.md). Es una mejora de las instrucciones de la Skill, no un escáner autónomo ni una modificación del motor Python. La eficacia del protocolo en sesiones reales de agentes está pendiente de medición.
 
 ## Cobertura
 
@@ -163,6 +172,7 @@ smartshield-audit/
 ├── README.md
 ├── references/
 │   ├── audit.md
+│   ├── iterative-review.md
 │   ├── tools.md
 │   └── report-template.json
 ├── scripts/gate.py
