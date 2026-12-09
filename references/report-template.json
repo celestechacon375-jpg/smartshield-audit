@@ -1,0 +1,42 @@
+{
+  "scope": "Replace with authorized project/release",
+  "coverage": {
+    "auth": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "authorization": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "input": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "secrets": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "dependencies": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "configuration": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "privacy": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "business_logic": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    },
+    "regression": {
+      "status": "not_run",
+      "evidence": "Replace with redacted evidence or reason"
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,39 @@
+Synthetic CLI scenarios — no real vulnerabilities or credentials
+Python 3.13.5
+
+### Incomplete template | expected 2 | actual 2
+{
+  "status": "INCOMPLETE",
+  "blockers": [],
+  "coverage_gaps": [
+    "coverage: auth",
+    "coverage: authorization",
+    "coverage: input",
+    "coverage: secrets",
+    "coverage: dependencies",
+    "coverage: configuration",
+    "coverage: privacy",
+    "coverage: business_logic",
+    "coverage: regression"
+  ],
+  "finding_count": 0
+}
+
+### Open critical finding | expected 1 | actual 1
+{
+  "status": "BLOCK",
+  "blockers": [
+    "finding #1"
+  ],
+  "coverage_gaps": [],
+  "finding_count": 1
+}
+
+### Verified fix | expected 0 | actual 0
+{
+  "status": "POLICY_PASS",
+  "blockers": [],
+  "coverage_gaps": [],
+  "finding_count": 1
+}
+
